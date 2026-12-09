@@ -23,14 +23,14 @@ export const DilemmaModal: React.FC<DilemmaModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-3 sm:p-6 overflow-y-auto"
+      className="fixed inset-0 z-40 flex items-center justify-center bg-slate-950/65 backdrop-blur-sm p-2"
       role="dialog"
       aria-modal="true"
       aria-labelledby="dilemma-modal-title"
     >
-      <div className="w-full max-w-3xl max-h-[92vh] flex flex-col rounded-xl bg-slate-950 border border-slate-700 shadow-2xl overflow-hidden">
-        {/* Header */}
-        <div className="px-5 py-4 border-b border-slate-800 bg-zinc-900/75 space-y-1.5">
+      <div className="w-[min(94vw,680px)] max-h-[88dvh] flex flex-col rounded-2xl bg-slate-950 border border-slate-700/90 shadow-2xl overflow-hidden">
+        {/* Fixed Header */}
+        <div className="px-4 py-2.5 sm:px-5 sm:py-3.5 border-b border-slate-800 bg-zinc-900/75 space-y-1 shrink-0">
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
             <div className="flex items-center gap-2">
               <Scale className="w-4 h-4 text-amber-400 shrink-0" />
@@ -40,16 +40,16 @@ export const DilemmaModal: React.FC<DilemmaModalProps> = ({
               Mês {currentMonth} ({dateLabel}) · CP: <strong className="text-sky-300">{Math.round(politicalCapital)}</strong>
             </div>
           </div>
-          <h2 id="dilemma-modal-title" className="text-lg font-semibold text-white">
+          <h2 id="dilemma-modal-title" className="text-base sm:text-lg font-bold text-white">
             {dilemma.title}
           </h2>
-          <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+          <p className="text-xs text-slate-300 leading-relaxed">
             {dilemma.context}
           </p>
         </div>
 
         {/* 3 Trade-off Options */}
-        <div className="flex-1 overflow-y-auto p-5 space-y-3">
+        <div className="flex-1 min-h-0 overflow-y-auto p-4 sm:p-5 space-y-3">
           <div className="text-xs text-slate-400">
             Simulação pausada em <strong className="text-slate-200">{config.name}</strong>. Escolha sua resposta estratégica (todas as opções envolvem trade-offs):
           </div>

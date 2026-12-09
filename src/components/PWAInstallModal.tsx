@@ -31,7 +31,7 @@ export const PWAInstallModal: React.FC<PWAInstallModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75"
+      className="fixed inset-0 z-40 flex items-center justify-center p-2 bg-slate-950/65 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       aria-labelledby="pwa-install-title"
@@ -39,13 +39,13 @@ export const PWAInstallModal: React.FC<PWAInstallModalProps> = ({
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-md rounded-2xl bg-slate-950 border border-slate-700/90 shadow-2xl overflow-hidden"
+        className="w-[min(94vw,680px)] max-h-[88dvh] flex flex-col rounded-2xl bg-slate-950 border border-slate-700/90 shadow-2xl overflow-hidden"
       >
-        {/* Header */}
-        <div className="px-5 py-4 border-b border-slate-800 bg-zinc-900/75 flex items-center justify-between gap-3">
+        {/* Fixed Header */}
+        <div className="px-4 py-2.5 sm:px-5 sm:py-3.5 border-b border-slate-800 bg-zinc-900/75 flex items-center justify-between gap-3 shrink-0">
           <div className="flex items-center gap-2.5 min-w-0">
-            <div className="w-9 h-9 rounded-xl bg-sky-500/15 border border-sky-400/40 flex items-center justify-center shrink-0">
-              <Smartphone className="w-4.5 h-4.5 text-sky-400" />
+            <div className="w-8 h-8 rounded-xl bg-sky-500/15 border border-sky-400/40 flex items-center justify-center shrink-0">
+              <Smartphone className="w-4 h-4 text-sky-400" />
             </div>
             <div className="min-w-0">
               <h2 id="pwa-install-title" className="text-sm font-bold text-white truncate">
@@ -60,14 +60,14 @@ export const PWAInstallModal: React.FC<PWAInstallModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Fechar instruções de instalação"
-            className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer"
+            className="w-9 h-9 rounded-xl flex items-center justify-center text-slate-300 hover:text-white bg-slate-900 hover:bg-slate-800 border border-slate-700/80 transition-colors cursor-pointer shrink-0"
           >
-            <X className="w-4 h-4" />
+            <X className="w-4.5 h-4.5" />
           </button>
         </div>
 
-        {/* Body */}
-        <div className="p-5 space-y-4">
+        {/* Scrollable Body */}
+        <div className="flex-1 min-h-0 overflow-y-auto p-4 sm:p-5 space-y-3">
           {isInstallable ? (
             <div className="space-y-3">
               <p className="text-xs text-slate-300 leading-relaxed">
@@ -176,6 +176,10 @@ export const PWAInstallModal: React.FC<PWAInstallModalProps> = ({
             </div>
           )}
 
+        </div>
+
+        {/* Sticky Footer */}
+        <div className="px-4 py-2.5 sm:px-5 sm:py-3 border-t border-slate-800 bg-zinc-900/60 shrink-0">
           <button
             type="button"
             onClick={onClose}

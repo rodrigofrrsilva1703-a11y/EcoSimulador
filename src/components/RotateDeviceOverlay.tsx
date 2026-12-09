@@ -90,7 +90,7 @@ export const RotateDeviceOverlay: React.FC = () => {
 
   return (
     <div
-      className="fixed inset-0 z-[70] flex flex-col items-center justify-center p-6 bg-[#060b16]/96 text-center select-none"
+      className="fixed inset-0 z-50 flex flex-col items-center justify-center p-6 bg-[#060b16]/96 text-center select-none"
       role="dialog"
       aria-modal="true"
       aria-labelledby="rotate-device-title"

@@ -208,21 +208,25 @@ export const FinalReportModal: React.FC<FinalReportModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-3 sm:p-6 overflow-y-auto"
+      className="fixed inset-0 z-40 flex items-center justify-center bg-slate-950/65 backdrop-blur-sm p-2"
       role="dialog"
       aria-modal="true"
       aria-labelledby="final-report-title"
+      onClick={onClose}
     >
-      <div className="relative w-full max-w-5xl max-h-[92vh] flex flex-col rounded-xl bg-slate-950 border border-slate-800 shadow-2xl overflow-hidden">
-        {/* Header */}
-        <div className="flex items-center justify-between gap-4 px-5 py-4 border-b border-slate-800 bg-zinc-900/60">
-          <div className="flex items-center gap-2.5">
+      <div
+        onClick={(e) => e.stopPropagation()}
+        className="relative w-[min(94vw,900px)] max-h-[88dvh] flex flex-col rounded-2xl bg-slate-950 border border-slate-700/90 shadow-2xl overflow-hidden"
+      >
+        {/* Fixed Header */}
+        <div className="flex items-center justify-between gap-3 px-4 py-2.5 sm:px-5 sm:py-3.5 border-b border-slate-800 bg-zinc-900/75 shrink-0">
+          <div className="flex items-center gap-2.5 min-w-0">
             <Award className="w-5 h-5 text-amber-400 shrink-0" />
-            <div>
-              <h2 id="final-report-title" className="text-lg font-semibold text-slate-100">
+            <div className="min-w-0">
+              <h2 id="final-report-title" className="text-sm sm:text-base font-bold text-slate-100 truncate">
                 Boletim Macroeconômico — {config.name}
               </h2>
-              <p className="text-xs text-slate-400">
+              <p className="text-[11px] text-slate-400 truncate">
                 Resultado consolidado até o Mês {currentMonth} ({endDate}) · Moeda: {config.currencyName} ({config.currencySymbol})
               </p>
             </div>
@@ -231,14 +235,14 @@ export const FinalReportModal: React.FC<FinalReportModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Fechar boletim"
-            className="p-2 rounded-lg text-slate-400 hover:text-slate-100 hover:bg-slate-800 transition-colors cursor-pointer"
+            className="w-9 h-9 rounded-xl flex items-center justify-center text-slate-300 hover:text-white bg-slate-900 hover:bg-slate-800 border border-slate-700/80 transition-colors cursor-pointer shrink-0"
           >
-            <X className="w-4 h-4" />
+            <X className="w-4.5 h-4.5" />
           </button>
         </div>
 
-        {/* Body */}
-        <div className="flex-1 overflow-y-auto p-5 space-y-5">
+        {/* Scrollable Body */}
+        <div className="flex-1 min-h-0 overflow-y-auto p-4 sm:p-5 space-y-4">
           {/* Winners Grid (Comparative Mode) */}
           {rows.length > 1 && (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
@@ -361,8 +365,8 @@ export const FinalReportModal: React.FC<FinalReportModalProps> = ({
           </div>
         </div>
 
-        {/* Footer with CSV & JSON Export */}
-        <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-4 border-t border-slate-800 bg-zinc-900/70">
+        {/* Sticky Footer with CSV & JSON Export */}
+        <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 sm:px-5 sm:py-3 border-t border-slate-800 bg-zinc-900/70 shrink-0">
           <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"

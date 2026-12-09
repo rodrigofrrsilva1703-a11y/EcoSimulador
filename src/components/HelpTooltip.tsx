@@ -257,7 +257,7 @@ export const HelpTooltip: React.FC<HelpTooltipProps> = ({
         <div
           role="tooltip"
           onClick={(e) => e.stopPropagation()}
-          className={`absolute ${posClass} ${alignClass} z-50 w-64 sm:w-72 rounded-xl bg-slate-950 border border-slate-700/95 p-3 shadow-2xl text-left space-y-2 pointer-events-auto`}
+          className={`absolute ${posClass} ${alignClass} z-30 w-64 sm:w-72 rounded-xl bg-slate-950 border border-slate-700/95 p-3 shadow-2xl text-left space-y-2 pointer-events-auto`}
         >
           <div className="text-xs font-bold text-sky-300 leading-snug">{entry.title}</div>
           <div className="space-y-1.5 text-[11px] leading-relaxed">

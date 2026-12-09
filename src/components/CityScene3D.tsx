@@ -5,12 +5,7 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
 import {
   AlertTriangle,
   ArrowUpCircle,
-  Clock,
-  Compass,
-  Moon,
   Sparkles,
-  Sun,
-  Sunset,
   Trash2,
   X,
 } from 'lucide-react';
@@ -72,6 +67,9 @@ interface CityScene3DProps {
   demographics: DemographicsState;
   urbanEffects: UrbanSideEffectsState;
   toolMode: CityToolMode;
+  timeMode?: TimeOfDayMode;
+  cameraPresetRequest?: { preset: 'island' | 'center' | 'close'; nonce: number } | null;
+  closeInspectorNonce?: number;
   lastCelebrationEvent: CelebrationEvent | null;
   onPlaceBuilding: (x: number, z: number, type: CityBuildingType) => void;
   onBatchPlaceBuildings?: (coords: Array<{ x: number; z: number }>, type: CityBuildingType) => void;
@@ -227,6 +225,9 @@ export const CityScene3D: React.FC<CityScene3DProps> = ({
   demographics,
   urbanEffects,
   toolMode,
+  timeMode = 'auto',
+  cameraPresetRequest = null,
+  closeInspectorNonce = 0,
   lastCelebrationEvent,
   onPlaceBuilding,
   onBatchPlaceBuildings,
@@ -236,12 +237,9 @@ export const CityScene3D: React.FC<CityScene3DProps> = ({
   onCancelTool,
 }) => {
   const containerRef = useRef<HTMLDivElement | null>(null);
-  const mapMenusRef = useRef<HTMLDivElement | null>(null);
 
-  const [timeMode, setTimeMode] = useState<TimeOfDayMode>('auto');
-  const [openMapMenu, setOpenMapMenu] = useState<'time' | 'camera' | null>(null);
   const [dragCount, setDragCount] = useState<number>(0);
-  const timeModeRef = useRef<TimeOfDayMode>('auto');
+  const timeModeRef = useRef<TimeOfDayMode>(timeMode);
   timeModeRef.current = timeMode;
 
   const snapshotRef = useRef(snapshot);
@@ -301,17 +299,18 @@ export const CityScene3D: React.FC<CityScene3DProps> = ({
   const lastCelebrationIdRef = useRef<string | null>(null);
   const prevMonthRef = useRef<number>(currentMonth);
 
-  // Close compact top-left popovers when clicking outside
+  // Apply external camera preset requests from unified HUD
   useEffect(() => {
-    if (!openMapMenu) return;
-    const onDocDown = (e: MouseEvent) => {
-      if (mapMenusRef.current && !mapMenusRef.current.contains(e.target as Node)) {
-        setOpenMapMenu(null);
-      }
-    };
-    document.addEventListener('mousedown', onDocDown);
-    return () => document.removeEventListener('mousedown', onDocDown);
-  }, [openMapMenu]);
+    if (!cameraPresetRequest) return;
+    cameraPresetRef.current?.(cameraPresetRequest.preset);
+  }, [cameraPresetRequest]);
+
+  // Close building inspector when another HUD panel opens
+  useEffect(() => {
+    if (closeInspectorNonce > 0) {
+      setInspectedCoords(null);
+    }
+  }, [closeInspectorNonce]);
 
   // Sync 3D inspect ring position
   useEffect(() => {
@@ -1546,28 +1545,6 @@ export const CityScene3D: React.FC<CityScene3DProps> = ({
       inspectedTile.building !== 'starter_pier'
   );
 
-  const activeTimeIcon =
-    timeMode === 'day' ? (
-      <Sun className="w-3.5 h-3.5 text-amber-300" />
-    ) : timeMode === 'sunset' ? (
-      <Sunset className="w-3.5 h-3.5 text-orange-300" />
-    ) : timeMode === 'night' ? (
-      <Moon className="w-3.5 h-3.5 text-sky-300" />
-    ) : (
-      <Clock className="w-3.5 h-3.5 text-amber-200" />
-    );
-
-  const activeTimeLabel =
-    timeMode === 'day'
-      ? 'Dia'
-      : timeMode === 'sunset'
-        ? 'Pôr do Sol'
-        : timeMode === 'night'
-          ? 'Noite'
-          : 'Auto';
-
-  const canDragTool = isDragPaintTool(toolMode);
-
   return (
     <section
       aria-label="Cidade 3D interativa em grid 20 por 20"
@@ -1598,183 +1575,30 @@ export const CityScene3D: React.FC<CityScene3DProps> = ({
         </div>
       )}
 
-      {/* Compact Top-Left 2-Button Popover Controls (Time-of-Day & Camera) */}
-      <div
-        ref={mapMenusRef}
-        className="absolute safe-map-tools z-20 flex items-center gap-1.5 pointer-events-auto"
-      >
-        {/* Popover Button 1: Day / Sunset / Night Cycle */}
-        <div className="relative">
-          <button
-            type="button"
-            onClick={() => setOpenMapMenu((m) => (m === 'time' ? null : 'time'))}
-            title={`Iluminação: ${activeTimeLabel} (clique para alterar)`}
-            aria-label={`Iluminação solar: ${activeTimeLabel}`}
-            aria-expanded={openMapMenu === 'time'}
-            className={`inline-flex items-center justify-center w-8 h-8 rounded-lg border shadow-lg transition-colors cursor-pointer ${
-              openMapMenu === 'time'
-                ? 'bg-slate-800 border-amber-400/70 text-amber-200'
-                : 'bg-slate-950/88 hover:bg-slate-900 border-slate-700/80 text-slate-200'
-            }`}
-          >
-            {activeTimeIcon}
-          </button>
-
-          {openMapMenu === 'time' && (
-            <div className="absolute top-10 left-0 w-36 rounded-xl bg-slate-950/96 border border-slate-700/90 p-1 shadow-2xl space-y-0.5">
-              {(
-                [
-                  ['auto', 'Automático', <Clock key="c" className="w-3.5 h-3.5 text-amber-200" />],
-                  ['day', 'Dia', <Sun key="s" className="w-3.5 h-3.5 text-amber-300" />],
-                  ['sunset', 'Pôr do Sol', <Sunset key="u" className="w-3.5 h-3.5 text-orange-300" />],
-                  ['night', 'Noite', <Moon key="m" className="w-3.5 h-3.5 text-sky-300" />],
-                ] as const
-              ).map(([id, label, icon]) => (
-                <button
-                  key={id}
-                  type="button"
-                  onClick={() => {
-                    setTimeMode(id);
-                    setOpenMapMenu(null);
-                  }}
-                  className={`w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-[11px] font-medium transition-colors cursor-pointer ${
-                    timeMode === id
-                      ? 'bg-slate-800 text-amber-200'
-                      : 'text-slate-300 hover:bg-slate-900 hover:text-white'
-                  }`}
-                >
-                  {icon}
-                  <span>{label}</span>
-                </button>
-              ))}
-            </div>
-          )}
-        </div>
-
-        {/* Popover Button 2: Camera Presets */}
-        <div className="relative">
-          <button
-            type="button"
-            onClick={() => setOpenMapMenu((m) => (m === 'camera' ? null : 'camera'))}
-            title="Enquadramentos de câmera"
-            aria-label="Enquadramentos de câmera"
-            aria-expanded={openMapMenu === 'camera'}
-            className={`inline-flex items-center justify-center w-8 h-8 rounded-lg border shadow-lg transition-colors cursor-pointer ${
-              openMapMenu === 'camera'
-                ? 'bg-slate-800 border-sky-400/70 text-sky-200'
-                : 'bg-slate-950/88 hover:bg-slate-900 border-slate-700/80 text-slate-200'
-            }`}
-          >
-            <Compass className="w-3.5 h-3.5 text-sky-300" />
-          </button>
-
-          {openMapMenu === 'camera' && (
-            <div className="absolute top-10 left-0 w-36 rounded-xl bg-slate-950/96 border border-slate-700/90 p-1 shadow-2xl space-y-0.5">
-              {(
-                [
-                  ['island', 'Ilha Inteira'],
-                  ['center', 'Centro'],
-                  ['close', 'Ruas'],
-                ] as const
-              ).map(([preset, label]) => (
-                <button
-                  key={preset}
-                  type="button"
-                  onClick={() => {
-                    cameraPresetRef.current?.(preset);
-                    setOpenMapMenu(null);
-                  }}
-                  className="w-full text-left px-2.5 py-1.5 rounded-lg text-[11px] font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition-colors cursor-pointer"
-                >
-                  {label}
-                </button>
-              ))}
-            </div>
-          )}
-        </div>
-      </div>
-
-      {/* Celebration Toast */}
+      {/* Celebration Toast (z-30, tucked neatly under top bar) */}
       {celebrationBanner && (
-        <div className="absolute top-[66px] left-1/2 -translate-x-1/2 z-20 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-emerald-950/95 border border-emerald-500/60 text-xs font-semibold text-emerald-200 shadow-lg pointer-events-none">
+        <div className="fixed top-[calc(50px+env(safe-area-inset-top,0px))] left-1/2 -translate-x-1/2 z-30 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-950/95 border border-emerald-500/60 text-[11px] font-semibold text-emerald-200 shadow-lg pointer-events-none max-w-[90vw] truncate">
           <Sparkles className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-          <span>{celebrationBanner}</span>
+          <span className="truncate">{celebrationBanner}</span>
         </div>
       )}
 
-      {/* Active Build/Demolish Floating Hint (cleanly positioned above centered bottom dock) */}
-      {toolMode.kind !== 'inspect' && (
-        <div className="absolute bottom-[132px] left-1/2 -translate-x-1/2 z-10 flex flex-wrap items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-950/92 border border-slate-700 text-xs shadow-xl whitespace-nowrap max-w-[92vw]">
-          {toolMode.kind === 'build' ? (
-            <>
-              <span className="font-semibold text-emerald-300">
-                Construir: {BUILDING_BY_TYPE[toolMode.buildingType]?.shortName}
-              </span>
-              {dragCount > 1 ? (
-                <>
-                  <span className="text-slate-600">·</span>
-                  <span className="text-emerald-300 font-mono tabular-nums font-semibold">
-                    {dragCount} lotes selecionados
-                  </span>
-                </>
-              ) : hoverStatus ? (
-                <>
-                  <span className="text-slate-600">·</span>
-                  <span
-                    className={hoverStatus.valid ? 'text-emerald-400 font-medium' : 'text-rose-400 font-medium'}
-                  >
-                    {hoverStatus.valid
-                      ? canDragTool
-                        ? 'Clique ou arraste'
-                        : 'Clique para construir'
-                      : hoverStatus.reason}
-                  </span>
-                </>
-              ) : canDragTool ? (
-                <>
-                  <span className="text-slate-600">·</span>
-                  <span className="text-slate-400">Arraste para pintar · Botão direito gira</span>
-                </>
-              ) : null}
-            </>
+      {/* Subtle Placement Feedback Pill (only while dragging multiple tiles or hovering invalid tile) */}
+      {toolMode.kind !== 'inspect' && (dragCount > 1 || (hoverStatus && !hoverStatus.valid)) && (
+        <div className="fixed top-[calc(50px+env(safe-area-inset-top,0px))] left-1/2 -translate-x-1/2 z-30 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-950/92 border border-slate-700/90 text-[11px] font-semibold shadow-xl pointer-events-none max-w-[85vw] truncate">
+          {dragCount > 1 ? (
+            <span className={toolMode.kind === 'demolish' ? 'text-rose-300 font-mono tabular-nums' : 'text-emerald-300 font-mono tabular-nums'}>
+              {dragCount} lotes {toolMode.kind === 'demolish' ? 'marcados' : 'selecionados'}
+            </span>
           ) : (
-            <>
-              <span className="font-semibold text-rose-400">Modo Demolir</span>
-              {dragCount > 1 ? (
-                <>
-                  <span className="text-slate-600">·</span>
-                  <span className="text-rose-300 font-mono tabular-nums font-semibold">
-                    {dragCount} lotes marcados
-                  </span>
-                </>
-              ) : hoverStatus?.reason ? (
-                <>
-                  <span className="text-slate-600">·</span>
-                  <span className={hoverStatus.valid ? 'text-rose-300' : 'text-slate-400'}>
-                    {hoverStatus.reason}
-                  </span>
-                </>
-              ) : (
-                <>
-                  <span className="text-slate-600">·</span>
-                  <span className="text-slate-400">Clique ou arraste sobre lotes</span>
-                </>
-              )}
-            </>
+            <span className="text-rose-300 truncate">{hoverStatus?.reason}</span>
           )}
-          <button
-            type="button"
-            onClick={onCancelTool}
-            className="ml-1 px-1.5 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-[10px] font-mono text-slate-200 cursor-pointer"
-          >
-            ESC
-          </button>
         </div>
       )}
 
-      {/* Floating Building Inspector Card (positioned top-left under compact buttons so Voz das Ruas never collides) */}
+      {/* Floating Building Inspector Card (z-30, bounded safely inside viewport so it never collides with top/bottom bars) */}
       {inspectedTile && inspectedDef && (
-        <div className="absolute top-[106px] left-3 z-20 w-[295px] sm:w-[320px] rounded-xl bg-slate-950/96 border border-slate-700 p-3.5 shadow-2xl space-y-2.5">
+        <div className="fixed top-[calc(52px+env(safe-area-inset-top,0px))] left-[max(8px,env(safe-area-inset-left,0px))] z-30 w-[min(290px,78vw)] sm:w-[312px] max-h-[calc(100dvh-148px)] overflow-y-auto rounded-xl bg-slate-950/96 border border-slate-700 p-3 shadow-2xl space-y-2">
           <div className="flex items-start justify-between gap-2">
             <div>
               <div className="flex items-center gap-2">

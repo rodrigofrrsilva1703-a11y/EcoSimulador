@@ -22,25 +22,25 @@ export const GameOverModal: React.FC<GameOverModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4"
+      className="fixed inset-0 z-40 flex items-center justify-center bg-slate-950/70 backdrop-blur-sm p-2"
       role="dialog"
       aria-modal="true"
       aria-labelledby="gameover-title"
     >
-      <div className="w-full max-w-xl rounded-xl bg-slate-950 border border-rose-500/40 shadow-2xl overflow-hidden">
-        <div className="px-5 py-4 border-b border-rose-500/25 bg-rose-950/30 flex items-center gap-3">
-          <AlertOctagon className="w-6 h-6 text-rose-400 shrink-0" />
+      <div className="w-[min(94vw,680px)] max-h-[88dvh] flex flex-col rounded-2xl bg-slate-950 border border-rose-500/45 shadow-2xl overflow-hidden">
+        <div className="px-4 py-3 sm:px-5 sm:py-3.5 border-b border-rose-500/25 bg-rose-950/30 flex items-center gap-3 shrink-0">
+          <AlertOctagon className="w-5 h-5 text-rose-400 shrink-0" />
           <div>
             <div className="text-xs font-mono text-rose-300">
               Fim de Mandato · Mês {gameOver.month} ({gameOver.dateLabel})
             </div>
-            <h2 id="gameover-title" className="text-lg font-bold text-white">
+            <h2 id="gameover-title" className="text-base sm:text-lg font-bold text-white">
               {gameOver.title}
             </h2>
           </div>
         </div>
 
-        <div className="p-5 space-y-4">
+        <div className="flex-1 min-h-0 overflow-y-auto p-4 sm:p-5 space-y-3.5">
           <p className="text-sm text-slate-300 leading-relaxed">{gameOver.diagnosis}</p>
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
@@ -83,7 +83,7 @@ export const GameOverModal: React.FC<GameOverModalProps> = ({
           </p>
         </div>
 
-        <div className="px-5 py-4 border-t border-slate-800 bg-zinc-900/70 flex flex-wrap items-center justify-end gap-2.5">
+        <div className="px-4 py-3 sm:px-5 border-t border-slate-800 bg-zinc-900/70 flex flex-wrap items-center justify-end gap-2.5 shrink-0">
           <button
             type="button"
             onClick={onContinueObserver}

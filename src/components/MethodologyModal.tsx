@@ -11,20 +11,24 @@ export const MethodologyModal: React.FC<MethodologyModalProps> = ({ isOpen, onCl
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-3 sm:p-6 overflow-y-auto"
+      className="fixed inset-0 z-40 flex items-center justify-center bg-slate-950/65 backdrop-blur-sm p-2"
       role="dialog"
       aria-modal="true"
       aria-labelledby="methodology-title"
+      onClick={onClose}
     >
-      <div className="relative w-full max-w-4xl max-h-[90vh] flex flex-col rounded-xl bg-slate-950 border border-slate-800 shadow-2xl overflow-hidden">
-        <div className="flex items-center justify-between gap-4 px-5 py-4 border-b border-slate-800 bg-zinc-900/60">
-          <div className="flex items-center gap-2.5">
+      <div
+        onClick={(e) => e.stopPropagation()}
+        className="relative w-[min(94vw,680px)] max-h-[88dvh] flex flex-col rounded-2xl bg-slate-950 border border-slate-700/90 shadow-2xl overflow-hidden"
+      >
+        <div className="flex items-center justify-between gap-3 px-4 py-2.5 sm:px-5 sm:py-3.5 border-b border-slate-800 bg-zinc-900/75 shrink-0">
+          <div className="flex items-center gap-2.5 min-w-0">
             <BookOpen className="w-4 h-4 text-sky-400 shrink-0" />
-            <div>
-              <h2 id="methodology-title" className="text-base font-semibold text-slate-100">
-                Metodologia Matemática e Premissas do EconLab 3D
+            <div className="min-w-0">
+              <h2 id="methodology-title" className="text-sm sm:text-base font-bold text-slate-100 truncate">
+                Metodologia Matemática — EconLab 3D
               </h2>
-              <p className="text-xs text-slate-400">
+              <p className="text-[11px] text-slate-400 truncate">
                 Motor macroeconômico determinístico 100% local, calibrado exatamente no Mês 0.
               </p>
             </div>
@@ -33,13 +37,13 @@ export const MethodologyModal: React.FC<MethodologyModalProps> = ({ isOpen, onCl
             type="button"
             onClick={onClose}
             aria-label="Fechar metodologia"
-            className="p-2 rounded-lg text-slate-400 hover:text-slate-100 hover:bg-slate-800 transition-colors cursor-pointer"
+            className="w-9 h-9 rounded-xl flex items-center justify-center text-slate-300 hover:text-white bg-slate-900 hover:bg-slate-800 border border-slate-700/80 transition-colors cursor-pointer shrink-0"
           >
-            <X className="w-4 h-4" />
+            <X className="w-4.5 h-4.5" />
           </button>
         </div>
 
-        <div className="flex-1 overflow-y-auto p-5 space-y-5 text-sm text-slate-300 leading-relaxed">
+        <div className="flex-1 min-h-0 overflow-y-auto p-4 sm:p-5 space-y-4 text-sm text-slate-300 leading-relaxed">
           {/* 1. Cobb-Douglas & Solow */}
           <section className="rounded-xl bg-zinc-900/50 border border-slate-800 p-4 space-y-2.5">
             <h3 className="text-sm font-semibold text-slate-100">
@@ -116,7 +120,7 @@ export const MethodologyModal: React.FC<MethodologyModalProps> = ({ isOpen, onCl
           </section>
         </div>
 
-        <div className="flex justify-end px-5 py-3.5 border-t border-slate-800 bg-zinc-900/70">
+        <div className="flex justify-end px-4 py-2.5 sm:px-5 sm:py-3 border-t border-slate-800 bg-zinc-900/70 shrink-0">
           <button
             type="button"
             onClick={onClose}

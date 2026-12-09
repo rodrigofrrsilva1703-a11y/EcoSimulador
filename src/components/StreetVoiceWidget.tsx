@@ -1,12 +1,17 @@
-import React, { useState } from 'react';
-import { ChevronDown, ChevronUp, MessageCircle } from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
+import { ChevronDown, ChevronUp, MessageCircle, X } from 'lucide-react';
 import { StreetVoiceMessage } from '../types/economy';
 
 interface StreetVoiceWidgetProps {
   voices: StreetVoiceMessage[];
+  variant?: 'desktop' | 'mobile';
 }
 
-function getMoodDot(mood: StreetVoiceMessage['mood']): { dot: string; border: string; emoji: string } {
+function getMoodStyle(mood: StreetVoiceMessage['mood']): {
+  dot: string;
+  border: string;
+  emoji: string;
+} {
   switch (mood) {
     case 'happy':
       return { dot: 'bg-emerald-400', border: 'border-emerald-500/40', emoji: '🙂' };
@@ -19,15 +24,92 @@ function getMoodDot(mood: StreetVoiceMessage['mood']): { dot: string; border: st
   }
 }
 
-export const StreetVoiceWidget: React.FC<StreetVoiceWidgetProps> = ({ voices }) => {
+export const StreetVoiceWidget: React.FC<StreetVoiceWidgetProps> = ({
+  voices,
+  variant = 'desktop',
+}) => {
   const [collapsed, setCollapsed] = useState(false);
   const [expandedList, setExpandedList] = useState(false);
 
+  // Mobile 1-line toast state: shows briefly on new voice, auto-fades into tiny icon pill
+  const [mobileBannerOpen, setMobileBannerOpen] = useState(true);
+  const [mobileUnread, setMobileUnread] = useState(false);
+  const lastSeenVoiceIdRef = useRef<string | null>(null);
+
   const latest = voices[0];
+
+  useEffect(() => {
+    if (variant !== 'mobile' || !latest) return;
+    if (latest.id !== lastSeenVoiceIdRef.current) {
+      lastSeenVoiceIdRef.current = latest.id;
+      setMobileBannerOpen(true);
+      setMobileUnread(false);
+      const timer = window.setTimeout(() => {
+        setMobileBannerOpen(false);
+      }, 6500);
+      return () => window.clearTimeout(timer);
+    }
+  }, [variant, latest]);
+
   if (!latest) return null;
 
-  const style = getMoodDot(latest.mood);
+  const style = getMoodStyle(latest.mood);
 
+  // =========================================================================
+  // MOBILE VARIANT: Thin 1-line truncated banner right below top bar, or
+  // compact icon pill with unread dot that opens/closes on tap.
+  // =========================================================================
+  if (variant === 'mobile') {
+    if (!mobileBannerOpen) {
+      return (
+        <button
+          type="button"
+          onClick={() => {
+            setMobileBannerOpen(true);
+            setMobileUnread(false);
+          }}
+          title="Ler última Voz das Ruas"
+          aria-label="Abrir Voz das Ruas"
+          className="relative inline-flex items-center gap-1.5 h-7 px-2.5 rounded-full bg-slate-950/88 hover:bg-slate-900 border border-slate-700/85 text-[11px] font-semibold text-slate-200 shadow-lg cursor-pointer shrink-0 z-30"
+        >
+          <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${style.dot}`} />
+          <MessageCircle className="w-3 h-3 text-sky-400 shrink-0" />
+          <span className="whitespace-nowrap">Voz</span>
+          {mobileUnread && (
+            <span className="w-1.5 h-1.5 rounded-full bg-sky-400 shrink-0" aria-hidden="true" />
+          )}
+        </button>
+      );
+    }
+
+    return (
+      <div
+        role="status"
+        className={`z-30 h-7 max-w-full rounded-full bg-slate-950/92 border ${style.border} px-2.5 flex items-center gap-1.5 shadow-xl text-[11px] text-slate-200`}
+      >
+        <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${style.dot}`} />
+        <span className="shrink-0 leading-none" aria-hidden="true">
+          {style.emoji}
+        </span>
+        <span className="font-semibold text-white shrink-0 hidden sm:inline">
+          {latest.citizenName}:
+        </span>
+        <span className="truncate text-slate-300">“{latest.text}”</span>
+        <button
+          type="button"
+          onClick={() => setMobileBannerOpen(false)}
+          aria-label="Dispensar Voz das Ruas"
+          className="p-0.5 rounded-full text-slate-400 hover:text-white hover:bg-slate-800 cursor-pointer shrink-0"
+        >
+          <X className="w-3 h-3" />
+        </button>
+      </div>
+    );
+  }
+
+  // =========================================================================
+  // DESKTOP VARIANT: Full collapsible card tucked neatly in bottom-left
+  // =========================================================================
   if (collapsed) {
     return (
       <button
@@ -45,7 +127,7 @@ export const StreetVoiceWidget: React.FC<StreetVoiceWidgetProps> = ({ voices }) 
 
   return (
     <div
-      className={`w-[295px] max-w-[calc(100vw-24px)] rounded-2xl bg-slate-950/92 border ${style.border} shadow-2xl overflow-hidden`}
+      className={`w-[290px] max-w-full rounded-2xl bg-slate-950/92 border ${style.border} shadow-2xl overflow-hidden`}
     >
       {/* Compact Header */}
       <div className="flex items-center justify-between gap-2 px-3 py-1.5 border-b border-slate-800/85 bg-zinc-900/70">
@@ -81,9 +163,9 @@ export const StreetVoiceWidget: React.FC<StreetVoiceWidgetProps> = ({ voices }) 
       </div>
 
       {/* Latest or Expanded Feed */}
-      <div className={`px-3 py-2 space-y-2 ${expandedList ? 'max-h-[180px] overflow-y-auto' : ''}`}>
+      <div className={`px-3 py-2 space-y-2 ${expandedList ? 'max-h-[160px] overflow-y-auto' : ''}`}>
         {(expandedList ? voices.slice(0, 5) : [latest]).map((v) => {
-          const st = getMoodDot(v.mood);
+          const st = getMoodStyle(v.mood);
           return (
             <div key={v.id} className="space-y-0.5">
               <div className="flex items-center justify-between gap-1 text-[10px]">

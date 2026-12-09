@@ -53,34 +53,34 @@ export const WelcomeRegimeModal: React.FC<WelcomeRegimeModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/75"
+      className="fixed inset-0 z-40 flex items-center justify-center p-2 bg-slate-950/65 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       aria-labelledby="welcome-modal-title"
     >
       <form
         onSubmit={handleSubmit}
-        className="landscape-modal-shell w-full max-w-2xl rounded-2xl bg-slate-950/98 border border-slate-700/90 shadow-2xl overflow-hidden flex flex-col max-h-[88dvh]"
+        className="w-[min(94vw,680px)] max-h-[88dvh] rounded-2xl bg-slate-950 border border-slate-700/90 shadow-2xl overflow-hidden flex flex-col"
       >
-        {/* Header */}
-        <div className="landscape-modal-header px-6 pt-5 pb-4 border-b border-slate-800/90 bg-zinc-900/60 shrink-0">
-          <div className="flex items-center gap-2.5 text-sky-400 text-xs font-semibold uppercase tracking-wider">
-            <Building2 className="w-4 h-4" />
+        {/* Fixed Header */}
+        <div className="px-4 py-2.5 sm:px-5 sm:py-3.5 border-b border-slate-800/90 bg-zinc-900/70 shrink-0">
+          <div className="flex items-center gap-2 text-sky-400 text-[11px] font-semibold uppercase tracking-wider">
+            <Building2 className="w-3.5 h-3.5" />
             <span>EconLab 3D · Construa sua Cidade</span>
           </div>
           <h1
             id="welcome-modal-title"
-            className="text-lg sm:text-xl font-bold text-white mt-0.5 tracking-tight"
+            className="text-base sm:text-lg font-bold text-white mt-0.5 tracking-tight"
           >
             Escolha o nome e o sistema econômico da sua cidade
           </h1>
-          <p className="text-xs text-slate-400 mt-0.5 hidden sm:block">
+          <p className="text-[11px] text-slate-400 mt-0.5 hidden md:block">
             A ilha começa pausada para você construir no seu ritmo. Você pode mudar de sistema a qualquer momento durante o jogo.
           </p>
         </div>
 
-        {/* Body */}
-        <div className="landscape-modal-body p-6 overflow-y-auto space-y-4">
+        {/* Scrollable Body */}
+        <div className="flex-1 min-h-0 p-4 sm:p-5 overflow-y-auto space-y-3.5">
           {/* Resume Auto-Saved City Banner (when a localStorage save exists) */}
           {savedSummary && onContinueSavedCity && (
             <div className="rounded-xl bg-emerald-500/12 border border-emerald-400/45 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -178,14 +178,14 @@ export const WelcomeRegimeModal: React.FC<WelcomeRegimeModalProps> = ({
           </div>
         </div>
 
-        {/* Footer (Always accessible in landscape) */}
-        <div className="landscape-modal-footer px-6 py-4 border-t border-slate-800 bg-zinc-900/50 flex flex-wrap items-center justify-between gap-2 shrink-0">
-          <span className="text-[11px] text-slate-400 hidden sm:inline">
+        {/* Sticky Footer */}
+        <div className="px-4 py-2.5 sm:px-5 sm:py-3 border-t border-slate-800 bg-zinc-900/60 flex flex-wrap items-center justify-between gap-2 shrink-0">
+          <span className="text-[11px] text-slate-400 hidden md:inline">
             Dica: comece traçando estradas e construindo água, energia e moradia.
           </span>
           <button
             type="submit"
-            className="ml-auto inline-flex items-center gap-2 px-5 py-2 rounded-xl bg-sky-400 hover:bg-sky-300 text-slate-950 text-sm font-bold transition-colors cursor-pointer shadow-lg"
+            className="ml-auto inline-flex items-center gap-2 px-5 py-2 rounded-xl bg-sky-400 hover:bg-sky-300 text-slate-950 text-xs sm:text-sm font-bold transition-colors cursor-pointer shadow-lg"
           >
             <span>{savedSummary ? 'Começar Nova Cidade' : 'Começar a Construir'}</span>
             <ArrowRight className="w-4 h-4" />

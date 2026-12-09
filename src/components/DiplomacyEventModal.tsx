@@ -20,14 +20,14 @@ export const DiplomacyEventModal: React.FC<DiplomacyEventModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/78"
+      className="fixed inset-0 z-40 flex items-center justify-center p-2 bg-slate-950/65 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       aria-labelledby="diplomacy-event-title"
     >
-      <div className="w-full max-w-xl rounded-2xl bg-slate-950 border border-slate-700/90 shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
-        {/* Header */}
-        <div className="px-5 py-4 border-b border-slate-800 bg-zinc-900/75 space-y-1.5">
+      <div className="w-[min(94vw,680px)] max-h-[88dvh] rounded-2xl bg-slate-950 border border-slate-700/90 shadow-2xl overflow-hidden flex flex-col">
+        {/* Fixed Header */}
+        <div className="px-4 py-2.5 sm:px-5 sm:py-3.5 border-b border-slate-800 bg-zinc-900/75 space-y-1 shrink-0">
           <div className="flex items-center justify-between gap-2">
             <div className="inline-flex items-center gap-2 text-xs font-semibold">
               <span
@@ -42,14 +42,14 @@ export const DiplomacyEventModal: React.FC<DiplomacyEventModalProps> = ({
               {dateLabel}
             </span>
           </div>
-          <h2 id="diplomacy-event-title" className="text-base sm:text-lg font-bold text-white">
+          <h2 id="diplomacy-event-title" className="text-sm sm:text-base font-bold text-white">
             {event.title}
           </h2>
           <p className="text-xs text-slate-300 leading-relaxed">{event.summary}</p>
         </div>
 
-        {/* Options */}
-        <div className="p-5 space-y-2.5 overflow-y-auto">
+        {/* Scrollable Options */}
+        <div className="flex-1 min-h-0 p-4 sm:p-5 space-y-2.5 overflow-y-auto">
           <div className="flex items-center gap-1.5 text-[11px] text-slate-400">
             <Globe className="w-3.5 h-3.5 text-sky-400" />
             <span>Escolha a resposta diplomática da sua cidade:</span>
