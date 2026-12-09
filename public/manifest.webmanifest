@@ -1,0 +1,21 @@
+{
+  "id": "./",
+  "name": "EconLab 3D — City Builder Econômico",
+  "short_name": "EconLab 3D",
+  "description": "City Builder Econômico 3D com simulação macroeconômica, demografia, previdência e diplomacia 100% offline.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#060b16",
+  "theme_color": "#060b16",
+  "categories": ["games", "simulation", "education"],
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

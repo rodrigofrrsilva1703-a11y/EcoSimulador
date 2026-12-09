@@ -1,0 +1,222 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    --font-sans: "Plus Jakarta Sans", "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  html,
+  body {
+    overscroll-behavior: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #060b16;
+    color: #f1f5f9;
+    letter-spacing: 0.005em;
+  }
+
+  .font-mono,
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Smooth phone rotation animation for portrait mobile prompt */
+@keyframes rotate-phone {
+  0%, 16% {
+    transform: rotate(0deg);
+  }
+  48%, 72% {
+    transform: rotate(-90deg);
+  }
+  92%, 100% {
+    transform: rotate(0deg);
+  }
+}
+
+.animate-rotate-phone {
+  animation: rotate-phone 2.8s cubic-bezier(0.45, 0, 0.25, 1) infinite;
+}
+
+/* Mobile Safe-Area Utilities (Notch, Camera Cutout & Home Indicator) */
+.safe-top-hud {
+  top: calc(0.75rem + env(safe-area-inset-top, 0px));
+  left: calc(0.75rem + env(safe-area-inset-left, 0px));
+  right: calc(0.75rem + env(safe-area-inset-right, 0px));
+}
+
+.safe-map-tools {
+  top: calc(4rem + env(safe-area-inset-top, 0px));
+  left: calc(0.75rem + env(safe-area-inset-left, 0px));
+}
+
+.safe-bottom-dock {
+  bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px));
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+}
+
+.safe-bottom-widget {
+  bottom: calc(8.75rem + env(safe-area-inset-bottom, 0px));
+  left: calc(0.75rem + env(safe-area-inset-left, 0px));
+}
+
+.safe-right-rail {
+  right: calc(0.75rem + env(safe-area-inset-right, 0px));
+}
+
+.safe-drawer-bounds {
+  top: calc(3.875rem + env(safe-area-inset-top, 0px));
+  right: calc(4.5rem + env(safe-area-inset-right, 0px));
+  bottom: calc(8.75rem + env(safe-area-inset-bottom, 0px));
+}
+
+/* ============================================================================
+   MOBILE LANDSCAPE COMPACT MODE (max-height: 520px and orientation: landscape)
+   Maximizes free 3D viewport area & respects left/right camera notch insets.
+   ============================================================================ */
+@media (max-height: 520px) and (orientation: landscape) {
+  .safe-top-hud {
+    top: calc(0.35rem + env(safe-area-inset-top, 0px));
+    left: calc(0.5rem + env(safe-area-inset-left, 0px));
+    right: calc(0.5rem + env(safe-area-inset-right, 0px));
+  }
+
+  .landscape-topbar-inner {
+    padding-top: 0.25rem !important;
+    padding-bottom: 0.25rem !important;
+    padding-left: 0.5rem !important;
+    padding-right: 0.5rem !important;
+    gap: 0.35rem !important;
+  }
+
+  .safe-map-tools {
+    top: calc(2.9rem + env(safe-area-inset-top, 0px));
+    left: calc(0.5rem + env(safe-area-inset-left, 0px));
+  }
+
+  .safe-bottom-dock {
+    bottom: calc(0.3rem + env(safe-area-inset-bottom, 0px));
+    width: min(calc(100vw - 4.75rem - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)), 920px) !important;
+    left: calc(50% - 1.5rem) !important;
+  }
+
+  .landscape-buildbar {
+    padding: 0.3rem 0.5rem !important;
+    gap: 0.3rem !important;
+  }
+
+  .landscape-buildbar > * + * {
+    margin-top: 0.25rem !important;
+  }
+
+  .landscape-buildbar-tabs {
+    padding-bottom: 0.25rem !important;
+  }
+
+  .landscape-build-card {
+    min-width: 146px !important;
+    max-width: 170px !important;
+    padding: 0.25rem 0.45rem !important;
+  }
+
+  .safe-bottom-widget {
+    bottom: calc(5.85rem + env(safe-area-inset-bottom, 0px));
+    left: calc(0.5rem + env(safe-area-inset-left, 0px));
+  }
+
+  .safe-right-rail {
+    right: calc(0.45rem + env(safe-area-inset-right, 0px));
+    top: calc(2.85rem + env(safe-area-inset-top, 0px)) !important;
+    bottom: calc(0.4rem + env(safe-area-inset-bottom, 0px)) !important;
+    transform: none !important;
+    overflow-y: auto;
+    justify-content: flex-start !important;
+    gap: 0.25rem !important;
+  }
+
+  .landscape-rail-btn {
+    width: 48px !important;
+    padding-top: 0.3rem !important;
+    padding-bottom: 0.3rem !important;
+    gap: 0.15rem !important;
+  }
+
+  .safe-drawer-bounds {
+    top: calc(2.85rem + env(safe-area-inset-top, 0px));
+    right: calc(3.85rem + env(safe-area-inset-right, 0px));
+    bottom: auto;
+    max-height: 86dvh;
+    height: calc(100dvh - 3.35rem - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+    width: min(560px, calc(100vw - 4.75rem - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px))) !important;
+  }
+
+  .landscape-two-col {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 0.5rem !important;
+    align-items: start;
+  }
+
+  .landscape-two-col > * {
+    margin-top: 0 !important;
+  }
+
+  .landscape-span-2 {
+    grid-column: span 2 / span 2;
+  }
+
+  .landscape-modal-shell {
+    max-height: 88dvh !important;
+  }
+
+  .landscape-modal-header {
+    padding: 0.6rem 1rem !important;
+  }
+
+  .landscape-modal-body {
+    padding: 0.75rem 1rem !important;
+  }
+
+  .landscape-modal-footer {
+    padding: 0.55rem 1rem !important;
+  }
+}
+
+/* Hide scrollbars cleanly where compact horizontal pills scroll */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Custom sleek scrollbars for dark mode */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #090d16;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #273244;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3b4b63;
+}
+
+/* Clean custom slider controls */
+input[type="range"] {
+  accent-color: #38bdf8;
+}

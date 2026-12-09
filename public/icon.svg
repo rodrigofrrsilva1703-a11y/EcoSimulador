@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="EconLab 3D">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#060b16" />
+      <stop offset="55%" stop-color="#0a162c" />
+      <stop offset="100%" stop-color="#0f2342" />
+    </linearGradient>
+    <radialGradient id="halo" cx="50%" cy="46%" r="44%">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.28" />
+      <stop offset="65%" stop-color="#0ea5e9" stop-opacity="0.08" />
+      <stop offset="100%" stop-color="#060b16" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="islandTop" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#163a5f" />
+      <stop offset="100%" stop-color="#0d2540" />
+    </linearGradient>
+    <linearGradient id="cyanLeft" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#0369a1" />
+    </linearGradient>
+    <linearGradient id="cyanRight" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0284c7" />
+      <stop offset="100%" stop-color="#0c4a6e" />
+    </linearGradient>
+    <linearGradient id="goldLeft" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fde68a" />
+      <stop offset="100%" stop-color="#d97706" />
+    </linearGradient>
+    <linearGradient id="goldRight" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f59e0b" />
+      <stop offset="100%" stop-color="#92400e" />
+    </linearGradient>
+    <linearGradient id="slateLeft" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#67e8f9" />
+      <stop offset="100%" stop-color="#0891b2" />
+    </linearGradient>
+    <linearGradient id="slateRight" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0e7490" />
+      <stop offset="100%" stop-color="#164e63" />
+    </linearGradient>
+  </defs>
+
+  <!-- Full-bleed background for maskable safe-zone compliance -->
+  <rect width="512" height="512" fill="url(#bg)" />
+  <circle cx="256" cy="240" r="210" fill="url(#halo)" />
+
+  <!-- Subtle orbital ring inside safe zone -->
+  <ellipse cx="256" cy="322" rx="164" ry="72" fill="none" stroke="#22d3ee" stroke-opacity="0.22" stroke-width="3" />
+
+  <!-- Isometric Island Base (safe zone ~75% central area) -->
+  <!-- Lower cliff right -->
+  <polygon points="256,396 392,324 392,344 256,416" fill="#091a30" />
+  <!-- Lower cliff left -->
+  <polygon points="256,396 120,324 120,344 256,416" fill="#0f2947" />
+  <!-- Top deck -->
+  <polygon points="256,252 392,324 256,396 120,324" fill="url(#islandTop)" stroke="#38bdf8" stroke-opacity="0.5" stroke-width="2.5" />
+
+  <!-- Subtle glowing isometric road cross -->
+  <polygon points="256,282 332,322 322,328 246,288" fill="#22d3ee" fill-opacity="0.24" />
+  <polygon points="256,282 180,322 190,328 266,288" fill="#22d3ee" fill-opacity="0.24" />
+
+  <!-- Back-left Cyan Tower -->
+  <g>
+    <polygon points="196,174 238,196 196,218 154,196" fill="#bae6fd" />
+    <polygon points="154,196 196,218 196,320 154,298" fill="url(#cyanLeft)" />
+    <polygon points="238,196 196,218 196,320 238,298" fill="url(#cyanRight)" />
+    <!-- Glowing windows -->
+    <polygon points="164,218 186,229 186,239 164,228" fill="#e0f2fe" fill-opacity="0.85" />
+    <polygon points="164,242 186,253 186,263 164,252" fill="#e0f2fe" fill-opacity="0.7" />
+    <polygon points="164,266 186,277 186,287 164,276" fill="#fde68a" fill-opacity="0.85" />
+  </g>
+
+  <!-- Right Medium Cyan-Teal Building -->
+  <g>
+    <polygon points="318,208 358,229 318,250 278,229" fill="#a5f3fc" />
+    <polygon points="278,229 318,250 318,334 278,313" fill="url(#slateLeft)" />
+    <polygon points="358,229 318,250 318,334 358,313" fill="url(#slateRight)" />
+    <!-- Glowing windows -->
+    <polygon points="326,256 348,245 348,255 326,266" fill="#cffafe" fill-opacity="0.75" />
+    <polygon points="326,278 348,267 348,277 326,288" fill="#fde68a" fill-opacity="0.85" />
+  </g>
+
+  <!-- Center Hero Golden Landmark Tower (Skyscraper / Civic Spire) -->
+  <g>
+    <!-- Spire antenna -->
+    <line x1="256" y1="100" x2="256" y2="142" stroke="#fde68a" stroke-width="5" stroke-linecap="round" />
+    <circle cx="256" cy="96" r="6" fill="#38bdf8" />
+    <!-- Crown -->
+    <polygon points="256,136 296,157 256,178 216,157" fill="#fef3c7" />
+    <!-- Left face -->
+    <polygon points="216,157 256,178 256,348 216,327" fill="url(#goldLeft)" />
+    <!-- Right face -->
+    <polygon points="296,157 256,178 256,348 296,327" fill="url(#goldRight)" />
+    <!-- Architectural horizontal light bands -->
+    <polygon points="224,182 248,195 248,204 224,191" fill="#fffbeb" fill-opacity="0.88" />
+    <polygon points="224,208 248,221 248,230 224,217" fill="#fffbeb" fill-opacity="0.76" />
+    <polygon points="224,234 248,247 248,256 224,243" fill="#fffbeb" fill-opacity="0.82" />
+    <polygon points="224,260 248,273 248,282 224,269" fill="#38bdf8" fill-opacity="0.85" />
+    <polygon points="264,195 288,182 288,191 264,204" fill="#fef3c7" fill-opacity="0.55" />
+    <polygon points="264,221 288,208 288,217 264,230" fill="#fef3c7" fill-opacity="0.55" />
+    <polygon points="264,247 288,234 288,243 264,256" fill="#fef3c7" fill-opacity="0.55" />
+  </g>
+
+  <!-- Subtle rising economic growth accent line -->
+  <polyline
+    points="156,356 206,336 248,348 318,308 358,292"
+    fill="none"
+    stroke="#34d399"
+    stroke-width="5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    stroke-opacity="0.9"
+  />
+  <circle cx="358" cy="292" r="6" fill="#34d399" />
+</svg>

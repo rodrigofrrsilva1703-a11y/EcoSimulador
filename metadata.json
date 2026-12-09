@@ -1,0 +1,6 @@
+{
+  "name": "EconLab 3D — Simulador Macroeconômico Sandbox",
+  "description": "Laboratório interativo de simulação macroeconômica em 3D procedural rodando 100% localmente no navegador, comparando sistemas econômicos e cenários Sandbox customizados.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
